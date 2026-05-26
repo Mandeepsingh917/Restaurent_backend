@@ -152,7 +152,7 @@ CORS_ALLOWED_ORIGINS = [
 
     "http://localhost:3000",
     "http://localhost:3001",
-    "https://8027-2401-4900-8fe2-5bfb-de8f-1c4a-8f9-5b9.ngrok-free.app",
+    "https://0768-2401-4900-8fe1-7056-968a-447e-4f54-4084.ngrok-free.app",
 ]
 
 # Database

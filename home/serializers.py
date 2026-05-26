@@ -47,7 +47,6 @@ class MenucategroySerializer(serializers.ModelSerializer):
             model = Menucategroy
             fields = ['id', 'name']
 
-
 class MenuItemSerializer(serializers.ModelSerializer):
         category = MenucategroySerializer(required=False , source="menucategory")
         class Meta:

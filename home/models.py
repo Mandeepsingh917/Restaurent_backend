@@ -133,9 +133,10 @@ class OrderItem(models.Model):
 class KOT(models.Model):
 
     STATUS_CHOICES = (
-    ("NEW", "New"),
     ("PREPARING", "Preparing"),
+    ('PENDING', 'Pending'),
     ("READY", "Ready"),
+    ('COMPLETED','Completed'),    
     )
 
     order = models.ForeignKey(
@@ -148,8 +149,8 @@ class KOT(models.Model):
     status = models.CharField(
         max_length=20,
         choices=STATUS_CHOICES,
-        default="NEW"
-    )
+        default="PENDING"
+    ) 
   
     created_at = models.DateTimeField(auto_now_add=True)
 

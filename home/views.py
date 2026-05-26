@@ -498,7 +498,7 @@ class KOTListView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        kots = KOT.objects.exclude(status="READY").order_by("created_at")
+        kots = KOT.objects.exclude(status="COMPLETED").order_by("created_at")
         serializer = KOTSerializer(kots, many=True)
 
         return Response({
@@ -515,13 +515,34 @@ class KOTStautsListView(APIView):
             kot = KOT.objects.get(pk=pk)
         except KOT.DoesNotExist:
             return Response({"status": False, "message": "KOT not found"}, status=404)
-        
+          
+        kot = KOT.objects.get(pk=pk)
         status_value = request.data.get("status")
-        if status_value not in ["PENDING" , "COOKING" , "READY"]:
-           return Response({"status":False , "message":"Invalid status"} , status=404)
+        
+        valid_status = ["PREPARING" , "PENDING" , "READY" ,"COMPLETED"]
+
+        if status_value not in valid_status:
+           return Response(
+            {"status": False , "massage":"Invalid status",},
+            status=404)
+        
         
         kot.status = status_value
         kot.save()
+
+        # Auto Update order status
+
+        order =  kot.order
+        kots =   order.kots.all()
+
+        if kots.filter(status__in=["PREPARING" , "PENDING"]).exixts():
+           order.status = "PROCESSING"
+
+        elif kots.filter(status="READY"):
+             order.status = "COMPLETED"
+        
+
+        order.save()
 
         return Response({
             "status": True,
